@@ -60,6 +60,15 @@
     --notebookColorImageUrlTop: url("/images/notebook-paper/notebook-paper-top-8.png");
     --notebookColorImageUrlBottom: url("/images/notebook-paper/notebook-paper-bottom-8.png");
 } */
+.view-recipe-outline{
+    
+    
+    outline: 1px solid rgba(128, 128, 128, 0.15);
+    box-shadow: 0 3px 12px var(--recipeBackgroundBoxShadowColor);
+    /* box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 3px 12px rgba(255, 255, 255, 0.25); */
+
+}
 
 .notebook-layout {
     display: flex;

@@ -277,6 +277,29 @@ const RecipeInfo: React.FC = () => {
         return recipe.recipeBackground;
     };
 
+    const validateRecipeBackground = (
+        formData: RecipeForm
+    ): string | undefined => {
+
+        if (
+            formData.recipeFont === "SansSerif" &&
+            !["Panel", "NotebookPaper", "NotebookPaperColor"]
+                .includes(formData.recipeBackground)
+        ) {
+            return "Please select a recipe background.";
+        }
+
+        if (
+            formData.recipeFont === "Handwritten" &&
+            !["Card", "NotebookPaper", "NotebookPaperColor"]
+                .includes(formData.recipeBackground)
+        ) {
+            return "Please select a recipe background.";
+        }
+
+        return undefined;
+    };
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setRecipe(prev => ({ ...prev, [name]: value }));
@@ -290,6 +313,11 @@ const RecipeInfo: React.FC = () => {
         const newErrors: Partial<Record<keyof RecipeForm, string>> = {};
         if (!formData.name?.trim()) newErrors.name = "Recipe name is required.";
 
+        const backgroundError = validateRecipeBackground(formData);
+
+        if (backgroundError) {
+            newErrors.recipeBackground = backgroundError;
+        }
 
         if (Object.keys(newErrors).length > 0) {
             setErrors({ recipe: newErrors });
@@ -336,11 +364,17 @@ const RecipeInfo: React.FC = () => {
         // Same validation as CreateRecipe
         if (!formData.name?.trim()) newErrors.name = "Recipe name is required.";
 
+        const backgroundError = validateRecipeBackground(formData);
+
+        if (backgroundError) {
+            newErrors.recipeBackground = backgroundError;
+        }
 
         if (Object.keys(newErrors).length > 0) {
             setErrors({ recipe: newErrors });
             return false;
         }
+
 
         setErrors({ recipe: {} });
 
@@ -697,6 +731,14 @@ const RecipeInfo: React.FC = () => {
                                             <span className="ps-3 d-block">
                                                 Choose background for recipe
                                             </span>
+
+                                            {errors.recipe?.recipeBackground ? (
+                                                <div className="error-message">
+                                                    {errors.recipe.recipeBackground}
+                                                </div>
+                                            ) : (
+                                                <div className="error-message-placeholder-height"></div>
+                                            )}
                                         </div>
 
                                         <div className="form-row-extra-space"></div>

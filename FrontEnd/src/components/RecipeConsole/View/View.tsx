@@ -512,7 +512,7 @@ function View() {
                         {/*INSERT CONTENT HERE */}
 
                         <div
-                            className={`grid-overflow-box gof-row-view
+                            className={`grid-overflow-box gof-row-view view-recipe-outline
                                 ${fontClass} ${notebookLayoutClass}`}
                                 style={{ height: gofHeight }}
                         >
