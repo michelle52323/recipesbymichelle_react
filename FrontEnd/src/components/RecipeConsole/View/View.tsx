@@ -59,6 +59,8 @@ function View() {
     const [backgroundPaperClassUpper, setBackgroundPaperClassUpper] = useState<string | null>(null);
     const [backgroundPaperClassLower, setBackgroundPaperClassLower] = useState<string | null>(null);
 
+    const [notebookLayoutClass, setNotebookLayoutClass] = useState<string>("");
+
     const [ingredientLineSpacingClass, setIngredientLineSpacingClass] = useState<string | null>(null);
     const [stepLineSpacingClass, setStepLineSpacingClass] = useState<string | null>(null);
     const [subHeaderHeightClass, setSubHeaderHeightClass] = useState<string | null>(null);
@@ -370,6 +372,13 @@ function View() {
                     : "0px"
             );
 
+            setNotebookLayoutClass(
+                recipe.recipeBackground === "NotebookPaper" ||
+                    recipe.recipeBackground === "NotebookPaperColor"
+                    ? "notebook-layout"
+                    : ""
+            );
+
 
         }
     }, [recipe?.recipeFont]);
@@ -502,16 +511,22 @@ function View() {
                     <div className={`${backgroundCardClass} ${fontColorClass}`}>
                         {/*INSERT CONTENT HERE */}
 
-                        <div className={` grid-overflow-box gof-row-view  ${fontClass} `} style={{ height: gofHeight }}>
-                            <div className="d-flex flex-row w-100 align-items-stretch">
+                        <div
+                            className={`grid-overflow-box gof-row-view
+                                ${fontClass} ${notebookLayoutClass}`}
+                                style={{ height: gofHeight }}
+                        >
+                            <div className="d-flex flex-row w-100 align-items-stretch notebook-upper-section">
                                 <div
                                     className={`pt-4 flex-shrink-0 ${backgroundPaperHolesClassUpper}`}
                                     style={{ width: "30px" }}
                                 >
 
                                 </div>
-                                <div className={` pt-4 flex-grow-1 ${backgroundPaperClassUpper}`}>
-                                    <div className={`recipe-description ${descExpanded ? "expanded" : "collapsed"}`}>
+                                <div className={` pt-4 flex-grow-1 ${backgroundPaperClassUpper}`}
+                                    style={{ paddingLeft: `calc(${recipeMarginLeft} + 10px)`, paddingRight: "10px" }}>
+                                    <div className={`recipe-description ${descExpanded ? "expanded" : "collapsed"}`}
+                                    >
                                         {recipe.description}
                                     </div>
 
@@ -529,8 +544,9 @@ function View() {
 
 
 
-                            <div className={`d-flex row align-items-start ${innerlayoutClass}`}>
-                                <div className="d-flex flex-row w-100 align-items-stretch">
+                            <div className={`d-flex row align-items-start
+                                ${innerlayoutClass} notebook-lower-section`}>
+                                <div className="d-flex flex-row w-100 align-items-stretch notebook-lower-inner">
                                     <div
                                         className={`pt-4 flex-shrink-0 ${backgroundPaperHolesClassLower}`}
                                         style={{ width: "30px" }}
