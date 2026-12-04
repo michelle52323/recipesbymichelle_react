@@ -44,6 +44,7 @@ https://www.recipesbymichelle.app/
 
 ## New Features (Brand‑New Additions) ##
 - The dashboard has been fully rebuilt into a real “home base” for the app. It now shows your Cooking Tip of the Day (rotating daily with a 4 AM cutoff), a Favorites Preview for quick access to your top recipes, and a Cooking Profile — a clean bar chart of your top 5 categories, each slice clickable so you can jump straight into that category. It’s fast, readable, and finally feels like a proper landing page.
+- Recipe background/paper choice - Choose from panels (sans-serif font only), cards (handwritten font only), notebook paper (both fonts), and colored notebook paper (both fonts) which matches the theme.
 
 ## Screenshots ##
 
@@ -59,8 +60,14 @@ https://www.recipesbymichelle.app/
 - ![View Recipe - Dark Teal](./screenshots/03-View-Recipe.png)
 *View recipes in a clear, mobile‑friendly layout optimized for cooking.*
 
-- ![View Recipe using Handwritten Font - Dark Teal](./screenshots/04-Handwritten-Font.png)
+- ![View Recipe using Handwritten Font - Dark Teal](./screenshots/04A-Handwritten-Font.png)
 *Recipes can be displayed in either a clean sans‑serif style or a handwritten aesthetic, giving users a more personal, cookbook-like feel.*
+
+- ![View Recipe using Notebook Paper - Dark Teal](./screenshots/04B-Notebook-Paper.png)
+*Personalize your recipe display with a variety of backgrounds and paper styles, including traditional notebook paper for a nostalgic, handwritten recipe experience.*
+
+- ![View Recipe using Colored Notebook Paper - Dark Teal](./screenshots/04C-Notebook-Paper-Color.png)
+*Enjoy a classic notebook paper design with colors that adapt to your selected theme.*
 
 - ![Search Recipes - Dark Teal](./screenshots/05-Search-Recipes.png)
 *Search recipes by keyword and browse results with a simple, responsive grid.*
