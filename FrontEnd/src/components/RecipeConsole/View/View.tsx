@@ -327,25 +327,39 @@ function View() {
                             : "step-line-spacing"
             );
 
+            // setSubHeaderHeightClass(
+            //     isIosDevice || isDesktopDevice
+            //         ? "sub-header-line-spacing"
+            //         : isAndroidDevice && recipe.recipeFont === "SansSerif"
+            //             ? "sub-header-line-spacing-sans-serif"
+            //             : isAndroidDevice && recipe.recipeFont === "Handwritten"
+            //                 ? "sub-header-line-spacing-handwritten"
+            //                 : "sub-header-line-spacing"
+            // )
+
             setSubHeaderHeightClass(
-                isIosDevice || isDesktopDevice
+                isIosDevice
                     ? "sub-header-line-spacing"
-                    : isAndroidDevice && recipe.recipeFont === "SansSerif"
-                        ? "sub-header-line-spacing-sans-serif"
-                        : isAndroidDevice && recipe.recipeFont === "Handwritten"
-                            ? "sub-header-line-spacing-handwritten"
-                            : "sub-header-line-spacing"
+                    : isDesktopDevice && recipe.recipeFont === "SansSerif"
+                        ? "sub-header-line-spacing-sans-serif-desktop"
+                        : isDesktopDevice && recipe.recipeFont === "Handwritten"
+                            ? "sub-header-line-spacing-handwritten-desktop"
+                            : isAndroidDevice && recipe.recipeFont === "SansSerif"
+                                ? "sub-header-line-spacing-sans-serif"
+                                : isAndroidDevice && recipe.recipeFont === "Handwritten"
+                                    ? "sub-header-line-spacing-handwritten"
+                                    : "sub-header-line-spacing"
             )
 
-            setSubHeaderOffsetClass(
-                isIosDevice || isDesktopDevice
-                    ? "sub-header-offset"
-                    : isAndroidDevice && recipe.recipeFont === "SansSerif"
-                        ? "sub-header-offset-sans-serif"
-                        : isAndroidDevice && recipe.recipeFont === "Handwritten"
-                            ? "sub-header-offset-handwritten"
-                            : "sub-header-offset"
-            )
+            // setSubHeaderOffsetClass(
+            //     isIosDevice || isDesktopDevice
+            //         ? "sub-header-offset"
+            //         : isAndroidDevice && recipe.recipeFont === "SansSerif"
+            //             ? "sub-header-offset-sans-serif"
+            //             : isAndroidDevice && recipe.recipeFont === "Handwritten"
+            //                 ? "sub-header-offset-handwritten"
+            //                 : "sub-header-offset"
+            // )
 
             setStepSubHeaderTopOffsetClass(
                 isIosDevice || isDesktopDevice
@@ -356,6 +370,34 @@ function View() {
                             ? "step-sub-header-top-offset-handwritten"
                             : "step-sub-header-top-offset"
             )
+
+            setSubHeaderOffsetClass(
+                isIosDevice
+                    ? "sub-header-offset"
+                    : isDesktopDevice && recipe.recipeFont === "SansSerif"
+                        ? "sub-header-offset-sans-serif-desktop"
+                        : isDesktopDevice && recipe.recipeFont === "Handwritten"
+                            ? "sub-header-offset-handwritten-desktop"
+                            : isAndroidDevice && recipe.recipeFont === "SansSerif"
+                                ? "sub-header-offset-sans-serif"
+                                : isAndroidDevice && recipe.recipeFont === "Handwritten"
+                                    ? "sub-header-offset-handwritten"
+                                    : "sub-header-offset"
+            )
+
+            // setStepSubHeaderTopOffsetClass(
+            //     isIosDevice
+            //         ? "step-sub-header-top-offset"
+            //         : isDesktopDevice && recipe.recipeFont === "SansSerif"
+            //             ? "step-sub-header-top-offset-sans-serif-desktop"
+            //             : isDesktopDevice && recipe.recipeFont === "Handwritten"
+            //                 ? "step-sub-header-top-offset-handwritten-desktop"
+            //                 : isAndroidDevice && recipe.recipeFont === "SansSerif"
+            //                     ? "step-sub-header-top-offset-sans-serif"
+            //                     : isAndroidDevice && recipe.recipeFont === "Handwritten"
+            //                         ? "step-sub-header-top-offset-handwritten"
+            //                         : "step-sub-header-top-offset"
+            // )
 
             setFontColorClass(
                 recipe.recipeBackground == "NotebookPaper"
@@ -514,7 +556,7 @@ function View() {
                         <div
                             className={`grid-overflow-box gof-row-view view-recipe-outline
                                 ${fontClass} ${notebookLayoutClass}`}
-                                style={{ height: gofHeight }}
+                            style={{ height: gofHeight }}
                         >
                             <div className="d-flex flex-row w-100 align-items-stretch notebook-upper-section">
                                 <div

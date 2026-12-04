@@ -43,7 +43,7 @@ function FavoritesPreview() {
     };
 
     const goToFavoritesPage = () => {
-        favorites.length === 0 ? navigate('/Recipes/MyRecipes') : navigate('/Recipes/Favorites');
+        favorites.length === 0 ? navigate('/Recipes/Search') : navigate('/Recipes/Favorites');
     };
 
     return (
@@ -57,8 +57,8 @@ function FavoritesPreview() {
 
             {/* No favorites */}
             {!isLoading && favorites.length === 0 && (
-                <p className="widget-text">
-                    You have no favorites yet. Start adding your favorite recipes!
+                <p className="widget-text widget-text-bold">
+                    You have no favorites yet. Discover recipes and save your favorites!
                 </p>
             )}
 
@@ -102,7 +102,7 @@ function FavoritesPreview() {
                     onClick={goToFavoritesPage}
                     style={{ cursor: "pointer" }}
                 >
-                    {!isLoading && favorites.length === 0 && (<span>Start Adding Favorites →</span>) }
+                    {!isLoading && favorites.length === 0 && (<span>Explore Recipes →</span>) }
                     {!isLoading && favorites.length > 0 && (<span>View All Favorites →</span>) }
                     
                 </div>

@@ -60,9 +60,9 @@
     --notebookColorImageUrlTop: url("/images/notebook-paper/notebook-paper-top-8.png");
     --notebookColorImageUrlBottom: url("/images/notebook-paper/notebook-paper-bottom-8.png");
 } */
-.view-recipe-outline{
-    
-    
+.view-recipe-outline {
+
+
     outline: 1px solid rgba(128, 128, 128, 0.15);
     box-shadow: 0 3px 12px var(--recipeBackgroundBoxShadowColor);
     /* box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
@@ -76,11 +76,11 @@
     flex-wrap: nowrap;
 }
 
-.notebook-layout > .notebook-upper-section {
+.notebook-layout>.notebook-upper-section {
     flex: 0 0 auto;
 }
 
-.notebook-layout > .notebook-lower-section {
+.notebook-layout>.notebook-lower-section {
     flex: 1 0 auto;
     height: auto;
     min-height: 0;
@@ -380,12 +380,28 @@
     }
 }
 
-.font-color-class{
+.font-color-class {
     color: var(--notebookTextColor);
 }
 
-.font-color-class-colored{
+.font-color-class-colored {
     color: var(--notebookTextColor2);
+}
+
+.sub-header-offset-sans-serif-desktop {
+    padding-top: 17px;
+}
+
+.sub-header-offset-handwritten-desktop {
+    padding-top: 19px;
+}
+
+.sub-header-line-spacing-sans-serif-desktop {
+    height: 79px;
+}
+
+.sub-header-line-spacing-handwritten-desktop {
+    height: 76px;
 }
 
 /* Android Chrome (touch devices only) */
@@ -706,6 +722,77 @@
 
     footer {
         display: none;
+    }
+
+    /* Allow the entire recipe to expand when printing */
+    html,
+    body,
+    #root,
+    .grid-overflow-box.gof-row-view,
+    .grid-page-row-height-desktop,
+    .grid-page-row-height-mobile,
+    .notebook-layout,
+    .notebook-upper-section,
+    .notebook-lower-section,
+    .notebook-lower-inner {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        overflow-x: visible !important;
+        overflow-y: visible !important;
+        break-inside: auto !important;
+    }
+
+    /* Allow the recipe to flow across printed pages */
+    .grid-overflow-box.gof-row-view {
+        display: block !important;
+    }
+
+    /* Remove flex height restrictions */
+    .notebook-upper-section,
+    .notebook-lower-section,
+    .notebook-lower-inner {
+        flex: none !important;
+    }
+
+    .view-recipe-outline,
+    .grid-overflow-box.gof-row-view {
+        outline: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: none !important;
+    }
+
+
+    .panel,
+    .recipe-card-handwritten-font,
+    .recipe-card-notebook-paper-top,
+    .recipe-card-notebook-paper-bottom,
+    .recipe-card-notebook-paper-holes-top,
+    .recipe-card-notebook-paper-holes-bottom,
+    .recipe-card-notebook-paper-color-top,
+    .recipe-card-notebook-paper-color-bottom,
+    .recipe-card-notebook-paper-color-holes-top,
+    .recipe-card-notebook-paper-color-holes-bottom {
+        background: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+        border: none !important;
+    }
+
+
+    .font-color-class,
+    .font-color-class-colored {
+        color: #000 !important;
+    }
+
+    
+
+    /* Remove all decorative shadows and outlines when printing */
+    * {
+        box-shadow: none !important;
+        outline: none !important;
     }
 
 
