@@ -410,7 +410,7 @@ function View() {
             setRecipeMarginLeft(
                 recipe.recipeBackground === "NotebookPaper" ||
                     recipe.recipeBackground === "NotebookPaperColor"
-                    ? "20px"
+                    ? (isIosDevice ? "28px" : "22px")
                     : "0px"
             );
 

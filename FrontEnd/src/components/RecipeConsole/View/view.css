@@ -196,6 +196,7 @@
     z-index: 1;
 }
 
+
 /* End Notebook paper */
 
 /* Colored Notebook paper */
@@ -280,6 +281,7 @@
 /* End Colored Notebook paper*/
 
 
+
 .recipe-description {
     /* font-size: 0.95rem;
     line-height: 1.35rem; */
@@ -361,19 +363,27 @@
 /* iOS Safari */
 @supports (-webkit-touch-callout: none) {
     .ingredients-line-spacing {
-        line-height: 37.0px;
+        line-height: 38px;
     }
 
     .step-line-spacing {
-        line-height: 37.0px;
+        line-height: 38px;
     }
 
     .recipe-card-notebook-paper-bottom,
     .recipe-card-notebook-paper-holes-bottom {
 
-        background-size: 100% 296px;
+        background-size: 100% 304px;
 
     }
+
+    .recipe-card-notebook-paper-color-holes-bottom,
+      .recipe-card-notebook-paper-color-bottom
+     {
+        background-size: 100% 304px;
+    }
+
+    
 
     .step-sub-header-top-offset {
         padding-top: 20px !important;
@@ -451,24 +461,6 @@
     }
 }
 
-/* iOS Safari */
-@supports (-webkit-touch-callout: none) {
-    .recipe-font-handwritten {
-        font-family: 'Caveat', cursive;
-        font-size: 25px;
-    }
-}
-
-/* Android Chrome (touch devices only) */
-@media (pointer: coarse) {
-    @supports not (-webkit-touch-callout: none) {
-        .recipe-font-handwritten {
-            font-family: 'Caveat', cursive;
-            font-size: 23px;
-            /* same for now, adjustable later */
-        }
-    }
-}
 
 
 /* Reset paragraph spacing */
@@ -787,7 +779,7 @@
         color: #000 !important;
     }
 
-    
+
 
     /* Remove all decorative shadows and outlines when printing */
     * {
